@@ -1,0 +1,21 @@
+name: Jarvis exe
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Kutubxonalar
+        run: pip install pyinstaller SpeechRecognition pyaudio telethon anthropic pillow pyautogui pydirectinput pynput
+      - name: Yigish
+        run: pyinstaller --onefile --name Jarvis --collect-data speech_recognition --collect-submodules pynput jarvis.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Jarvis
+          path: dist/Jarvis.exe
